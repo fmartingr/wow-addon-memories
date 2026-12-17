@@ -131,6 +131,8 @@ jobs:
   # The secrets reach only the steps that use them, not the build, which runs the build hooks of the dependencies.
   macos:
     needs: version
+    # The macOS app is not released. Remove this line to build it again.
+    if: false
     runs-on: macos-latest
     timeout-minutes: 120
     # Until the signing secrets exist, a failed macOS job does not block the release. The release then has no macOS file.
@@ -269,7 +271,7 @@ jobs:
           rm -f "$RUNNER_TEMP/release-certificate.p12" "$RUNNER_TEMP/notary-key.p8"
 
   publish:
-    needs: [version, addons, linux, windows, macos]
+    needs: [version, addons, linux, windows]
     if: github.event_name == 'push' && github.ref_type == 'tag'
     runs-on: ubuntu-latest
     permissions:
